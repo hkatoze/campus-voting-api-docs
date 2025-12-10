@@ -1,0 +1,493 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: CAMPUS-VOTING-API
+meta:
+  id: wrk_069da39344fd44f8b25469d72a6d62de
+  created: 1765380201274
+  modified: 1765380201274
+  description: ""
+collection:
+  - url: " http://localhost:3000/api/v1/adminSignup"
+    name: POST /api/v1/adminSignup/
+    meta:
+      id: req_908438335d35406a85e6b4b35d25d21c
+      created: 1765380214903
+      modified: 1765386448454
+      isPrivate: false
+      description: "  Créer un compte en tant que Administrateur"
+      sortKey: -1765380214903
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "emailAddress": "harounakinda19@gmail.com",
+          "nameAndSurname":"Harouna KINDA",
+        	"password":"#C3rB@2024"
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/adminLogin"
+    name: POST /api/v1/adminLogin/
+    meta:
+      id: req_defcd6fae5594277bf19658e379b0928
+      created: 1765380812261
+      modified: 1765386526423
+      isPrivate: false
+      description: Se connecter en tant qu'administrateur afin de générer un token qui
+        servira à effectuer les requêtes administrateurs.
+      sortKey: -1764426272730
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "emailAddress": "harounakinda19@gmail.com",
+        	"password":"#C3rB@2024"
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/auth/request-otp"
+    name: POST /api/v1/auth/request-otp/
+    meta:
+      id: req_7b010d4d1c274cfa9a80fadf194045d3
+      created: 1765380883100
+      modified: 1765386728203
+      isPrivate: false
+      description: L'etudinat se connecte avec son matricule ainsi que son adresse
+        email sur lequel un OTP sera envoyé pour terminer la connexion.
+      sortKey: -1763949301643.5
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "email": "harounakinda19@gmail.com",
+        	"matricule":"MAT-TEST-0000"
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/auth/verify-otp"
+    name: POST /api/v1/auth/verify-otp/
+    meta:
+      id: req_32e183a37c7f45da87ba67ecda692d45
+      created: 1765383379824
+      modified: 1765386694408
+      isPrivate: false
+      description: L'etudiant renseigne l'adresse email ainsi que l'OTP reçu afin de
+        se connecter
+      sortKey: -1763710816100.25
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "email": "harounakinda19@gmail.com",
+        	"code":"383780"
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/candidates"
+    name: GET  /api/v1/candidates/
+    meta:
+      id: req_c6e81aac9bb6417db05287ff008f93ad
+      created: 1765384858143
+      modified: 1765386778502
+      isPrivate: false
+      description: Reccupérer la liste complète des candidats
+      sortKey: -1763591573328.625
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "
+      http://localhost:3000/api/v1/candidates/5d13133b-d300-4562-bf3c-eaca32000\
+      bfd"
+    name: GET  /api/v1/candidates/:id
+    meta:
+      id: req_d72023e43d1f44588df364894a3334db
+      created: 1765384960234
+      modified: 1765386823049
+      isPrivate: false
+      description: Recuppérer les informations d'un candidat
+      sortKey: -1763531951942.8125
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/candidates"
+    name: POST  /api/v1/candidates/
+    meta:
+      id: req_6b7430ec1d704a1fa5d07ee74f9f5111
+      created: 1765385080295
+      modified: 1765386918051
+      isPrivate: false
+      description: Ajouter un nouveau candidat dans la BD, il s'agit d'une requette
+        ADMIN donc songer à renseigner le token creer lors de la connexion en
+        tant qu'administrateur
+      sortKey: -1763531951842.8125
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "nom": "KABORE",
+        	"prenom":"Eliot",
+        	"matricule": "CAND-0020",
+        	"programme":"L'excellence pour tous",
+        	"photo_url": "https://via.placeholder.com/150"
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+      - name: Authorization
+        value: Bearer
+          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2NTM4MDgzMywiZXhwIjoxNzk2OTE2ODMzfQ.0onQd8g4qPmD7wrctds-uVSAMcqKrvdNFWSlzXJgatg
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "
+      http://localhost:3000/api/v1/candidates/5d13133b-d300-4562-bf3c-eaca32000\
+      bfd"
+    name: PUT  /api/v1/candidates/:id
+    meta:
+      id: req_0dc163c2731d44a48bb60f6f4c25d273
+      created: 1765385383073
+      modified: 1765386956396
+      isPrivate: false
+      description: Modifier les informations d'un candidat, il s'agit d'une requette
+        ADMIN donc songer à renseigner le token creer lors de la connexion en
+        tant qu'administrateur
+      sortKey: -1763502141199.9062
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "nom": "OUEDRAOGO"
+
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+      - name: Authorization
+        value: Bearer
+          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2NTM4MDgzMywiZXhwIjoxNzk2OTE2ODMzfQ.0onQd8g4qPmD7wrctds-uVSAMcqKrvdNFWSlzXJgatg
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "
+      http://localhost:3000/api/v1/candidates/5d13133b-d300-4562-bf3c-eaca32000\
+      bfd"
+    name: DELETE /api/v1/candidates/:id
+    meta:
+      id: req_c0c406e0ac944e34bcd6d61156b1fe64
+      created: 1765385519043
+      modified: 1765386978182
+      isPrivate: false
+      description: Supprimer un candidat, il s'agit d'une requette ADMIN donc songer à
+        renseigner le token creer lors de la connexion en tant qu'administrateur
+      sortKey: -1763487235878.4531
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+      - name: Authorization
+        value: Bearer
+          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2NTM4MDgzMywiZXhwIjoxNzk2OTE2ODMzfQ.0onQd8g4qPmD7wrctds-uVSAMcqKrvdNFWSlzXJgatg
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/results"
+    name: GET  /api/v1/results/
+    meta:
+      id: req_5e437edcbbe747ff93e9bb91b44b2a43
+      created: 1765385617013
+      modified: 1765387038602
+      isPrivate: false
+      description: Reccuper tous les candidats triés par nombre de votes (décroissant)
+      sortKey: -1763487235778.4531
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/results/live"
+    name: GET  /api/v1/results/live
+    meta:
+      id: req_37201a3fda6e4e40a966c72bfb38edc5
+      created: 1765385688285
+      modified: 1765387094646
+      isPrivate: false
+      description: Reccuperer les resultats en direct , classement complet des candidats.
+      sortKey: -1763479783167.7266
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/results/winner"
+    name: GET  /api/v1/results/winner
+    meta:
+      id: req_6bf38ed3d5074d91b168ad389c133007
+      created: 1765385736392
+      modified: 1765387119304
+      isPrivate: false
+      description: Reccupérer uniquement le candidat vainqueur.
+      sortKey: -1763476056862.3633
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/votes"
+    name: POST  /api/v1/votes/
+    meta:
+      id: req_ff9f5ee6d3b84c958e4e7f7f91a54479
+      created: 1765385807403
+      modified: 1765387172228
+      isPrivate: false
+      description: Enregistrer un vote unique pour un etudiant.
+      sortKey: -1763476056762.3633
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+          "candidate_id": "6018a29c-d4ad-42a0-a768-97099b3adcb8",
+        	"student_id":"357b3ae8-9aa5-43bd-9c6a-d29bf484eb14"
+         
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+      - name: Authorization
+        value: Bearer
+          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2NTM4MDgzMywiZXhwIjoxNzk2OTE2ODMzfQ.0onQd8g4qPmD7wrctds-uVSAMcqKrvdNFWSlzXJgatg
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/votes"
+    name: GET  /api/v1/votes/
+    meta:
+      id: req_5117534aeca94c41b70965c748525c73
+      created: 1765386037821
+      modified: 1765387335662
+      isPrivate: false
+      description: Reccuperer la liste de tous les votes, il s'agit d'une requette
+        ADMIN donc songer à renseigner le token creer lors de la connexion en
+        tant qu'administrateur
+      sortKey: -1763476056662.3633
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+      - name: Authorization
+        value: Bearer
+          eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2NTM4MDgzMywiZXhwIjoxNzk2OTE2ODMzfQ.0onQd8g4qPmD7wrctds-uVSAMcqKrvdNFWSlzXJgatg
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: " http://localhost:3000/api/v1/results/stats"
+    name: GET  /api/v1/results/stats
+    meta:
+      id: req_9a80bf08e6054c228862868b25f8cb25
+      created: 1765387364080
+      modified: 1765387449437
+      isPrivate: false
+      description: |-
+        Reccuperer Statistiques du vote :
+        -total votes, 
+        -participation, 
+        -total candidats, etc.
+      sortKey: -1763476056812.3633
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.1.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_c318002733c5fb29af37b414eaeb96d5fb37bb70
+    created: 1765380201319
+    modified: 1765380201319
+environments:
+  name: Base Environment
+  meta:
+    id: env_c318002733c5fb29af37b414eaeb96d5fb37bb70
+    created: 1765380201314
+    modified: 1765380201314
+    isPrivate: false
